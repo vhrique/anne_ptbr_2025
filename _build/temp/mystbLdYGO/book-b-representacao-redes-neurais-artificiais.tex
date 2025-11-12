@@ -1,0 +1,358 @@
+\href{https://colab.research.google.com/github/vhrique/anne\_ptbr/blob/main/01b\_Representacao\_Redes\_Neurais\_Artificiais.ipynb}{\includegraphics[width=0.7\linewidth]{files/7e2db436150c38a00650f96925aa5581.svg}
+
+}
+
+\subsection{Representação de Redes Neurais Artificiais}
+
+Neste capítulo, apresentaremos conceitos fundamentais sobre Redes Neurais Artificiais, como o \textit{perceptron}, o \textit{perceptron} multicamadas e o algoritmo de \textit{backpropagation}.
+
+\subsection{\textit{Perceptron}}
+
+O \textit{Perceptron} é uma representação matemática simplificada de neurônios, que foi publicada por Rosenblatt em 1958.
+Este modelo aprende a realizar tarefas ao ajustar parâmetros internos de forma análoga a como conexões sinápticas são reforçadas por meio da aprendizagem Hebbiana, proposta em 1949.
+
+\includegraphics[width=5\linewidth]{files/00a129e223c6f14d7bb48e82bb47c467.jpeg}
+
+No caso, as entradas do \textit{perceptron} fazem o papel dos dentritos, recebendo sinais que são então multiplicado por pesos, similar às forças de conexões sinápticas, e soma todos os valores.
+Quando este valor passa de um determinado limiar, o perceptron irá ativar sua saída de forma análoga a como o neurônio irá disparar um impulso elétrico por seu axônio.
+
+\includegraphics[width=5\linewidth]{files/abada2b34946e0f91fdd30a62ebe4408.jpeg}
+
+O \textit{perceptron} possui a forma matemática $\hat{y} = f(\mathbf{w}^T\mathbf{x} + b)$, onde $\mathbf{x}$ é um vetor de valores de entrada, que são multiplicados pelo vetor de pesos em $\mathbf{w}$ e somados com um valor de viés $b$, gerando um valor interno que é então passado à uma função de ativação $f(\cdot)$, que transforma no valor de saída $\hat{y}$.
+
+\subsubsection{Código do \textit{Perceptron} em Python}
+
+Vejamos abaixo uma implementação do \textit{perceptron}.
+
+\begin{verbatim}
+import numpy as np
+\end{verbatim}
+
+\begin{verbatim}
+class Perceptron:
+    def __init__(self, input_size, learning_rate=0.01, epochs=100):
+        self.weights = np.zeros(input_size)
+        self.bias = 0
+        self.learning_rate = learning_rate
+        self.epochs = epochs
+
+    def _activation_function(self, x):
+        return np.where(x >= 0, 1, 0)
+
+    def predict(self, X):
+        linear_output = np.dot(X, self.weights) + self.bias
+        return self._activation_function(linear_output)
+
+    def fit(self, X, y):
+        for _ in range(self.epochs):
+            for i in range(X.shape[0]):
+                y_pred = self.predict(X[i])
+                if y_pred != y[i]:
+                    self.weights += self.learning_rate * (y[i] - y_pred) * X[i]
+                    self.bias += self.learning_rate * (y[i] - y_pred)
+\end{verbatim}
+
+O processo de aprendizagem do \textit{perceptron} para uma determinada tarefa ocorre por meio de um processo iterativo supervisionado.
+A partir de valores iniciais aleatórios (ou não) em $\mathbf{w}$ e $b$, o \textit{perceptron}:
+
+\begin{enumerate}
+\item Realiza a previsão a partir da entrada de exemplo.
+\item Comparada a saída com o valor esperado de saída.
+\end{enumerate}
+
+\begin{equation}
+e_i = y_i - \hat{y}_i
+\end{equation}
+
+\begin{enumerate}[resume]
+\item Ajusta seus $n$ pesos $\mathbf{w}$ e viés $b$ são ajustados proporcionalmente em função da taxa de aprendizado $\eta$, dos erros de previsão e sinal de entrada.
+\end{enumerate}
+
+\begin{equation}
+w_n = w_n + η \cdot e_i \cdot x_n
+\end{equation}
+
+\begin{equation}
+b = b + η \cdot e_i
+\end{equation}
+
+Este processo se repete por todos os exemplos múltiplas vezes até que seja atingido um critério de parada, como um erro suficientemente baixo ou ao final de uma determinada quantidade de repetições (ou épocas).
+
+\subsubsection{Exemplo de Aplicação - Problema Linear}
+
+Vamos analisar o aprendizado do \textit{perceptron} em um exemplo linear.
+
+Definimos um problema linear como aquele que pode ser separado por meio de uma única reta (ou hyperplano, quando falamos de dimensões maiores).
+
+\begin{verbatim}
+import matplotlib.pyplot as plt
+from sklearn.datasets import make_classification
+\end{verbatim}
+
+\begin{verbatim}
+X, y = make_classification(
+    n_samples=100, n_features=2, n_classes=2,
+    n_informative=2, n_redundant=0, n_repeated=0,
+    random_state=1
+)
+
+plt.scatter(X[y==0,0], X[y==0,1], s=10, alpha=0.5)
+plt.scatter(X[y==1,0], X[y==1,1], s=10, alpha=0.5)
+plt.title('Problema Linear')
+plt.xlabel('x0')
+plt.ylabel('x1')
+plt.show()
+\end{verbatim}
+
+\includegraphics[width=0.7\linewidth]{files/edd13d1cc24b3661bbb6badd0f92f004.png}
+
+Criamos então o \textit{perceptron}, cujo tamanho é definido como o número de variáveis do problema.
+
+Em seguida, realizamos o treinamento por meio do método \textit{fit}, que irá realizar o processo iterativo de ajuste dos pesos a partir do conjunto de dados.
+
+Por fim, realizamos a previsão nos mesmos dados.
+
+(Note que estamos utilizando os mesmos dados para treino e avaliação. O nome deste procedimento é resubstituição. Geralmente, preferimos avaliar o erro do modelo em um conjunto separado de dados, o que chamamos de validação cruzada.)
+
+\begin{verbatim}
+model = Perceptron(input_size=X.shape[1])
+model.fit(X, y)
+y_pred = model.predict(X)
+\end{verbatim}
+
+Vejamos então a saída do modelo.
+Percebe-se que a borda de decisão é uma reta, conforme já mencionado.
+
+\begin{verbatim}
+def plot_decision_boundary(model, X, y, axis=None):
+    xx, yy = np.meshgrid(np.arange(X[:,0].min(), X[:,0].max(), 0.01),
+                         np.arange(X[:,1].min(), X[:,1].max(), 0.01))
+
+    Z = model.predict(np.c_[xx.ravel(), yy.ravel()])
+    Z = Z.reshape(xx.shape)
+
+    if axis is None:
+        plt.contourf(xx, yy, Z, alpha=0.5, cmap='cividis', antialiased=True)
+        plt.scatter(X[y==0,0], X[y==0,1], s=10)
+        plt.scatter(X[y==1,0], X[y==1,1], s=10)
+        plt.xlim(X[:,0].min(), X[:,0].max())
+        plt.ylim(X[:,1].min(), X[:,1].max())
+        plt.xlabel('x0')
+        plt.ylabel('x1')
+    else:
+        axis.contourf(xx, yy, Z, alpha=0.5, cmap='cividis', antialiased=True)
+        axis.scatter(X[y==0,0], X[y==0,1], s=10)
+        axis.scatter(X[y==1,0], X[y==1,1], s=10)
+        axis.set_xlim(X[:,0].min(), X[:,0].max())
+        axis.set_ylim(X[:,1].min(), X[:,1].max())
+        axis.set_xlabel('x0')
+        axis.set_ylabel('x1')
+
+plot_decision_boundary(model, X, y)
+plt.show()
+\end{verbatim}
+
+\includegraphics[width=0.7\linewidth]{files/1aa034482ccb3875ea03dbfa37d25c60.png}
+
+\subsubsection{Limitação: Problemas Não-Lineares}
+
+Se aplicarmos o \textit{perceptron} em um problema não-linear, isto é, um problema cuja separação dos dados não segue uma linha reta, vemos que este modelo não consegue separar corretamente a maior parte dos exemplos.
+
+\begin{verbatim}
+from sklearn.datasets import make_moons
+\end{verbatim}
+
+\begin{verbatim}
+X, y = make_moons(n_samples=200, noise=0.1, random_state=42)
+
+model = Perceptron(input_size=X.shape[1])
+model.fit(X, y)
+y_pred = model.predict(X)
+
+plot_decision_boundary(model, X, y)
+plt.show()
+\end{verbatim}
+
+\includegraphics[width=0.7\linewidth]{files/3eed4c6e1a17283bd64714260714fd67.png}
+
+Portanto, vemos uma importante limitação dos \textit{perceptrons}.
+Eles não conseguem resolver problemas não-lineares.
+Para resolver isto, precisamos de modelos mais complexos.
+Um exemplo é o \textit{perceptron} multicamadas.
+
+\subsection{Perceptron Multicamadas}
+
+O perceptron multicamadas é um modelo que possui um conjunto de perceptrons organizados em múltiplas camadas (conforme o nome).
+
+Em sua forma mais simples, possuímos três camadas: a camada de entrada, a camada oculta, e a camada de saída.
+A camada de entrada não possui \textit{perceptrons}. Porém, é por ela que os sinais de entrada serão recebidos.
+Na camada oculta, podemos ter diversos \textit{perceptrons} posicionados em paralelo.
+Por fim, na camada de saída, temos um \textit{perceptron} (no caso de classificação binária).
+
+\includegraphics[width=6\linewidth]{files/ed1b65184b02a7a9ef940dd5a0d2617e.jpeg}
+
+É interessante observar que, enquanto os perceptrons da camada oculta recebem os sinais de entrada (multiplicados pelos pesos ``sinápticos''), a camada de saída recebe os sinais emitidos pelos \textit{perceptrons} da camada oculta.
+Isto é similar a como os dendritos (entradas) de um neurônio recebem sinais dos axônios (saídas) de outro neurônio, formando uma rede neural artificial.
+
+Também é importante ressaltar que não estamos limitados a apenas três camadas. Podemos ter diversas camadas de perceptrons, cada uma recebendo sinais emitidos pela camada anterior e emitindo para a próxima camada.
+
+Vejamos abaixo a implementação do perceptron multicamadas em Python.
+
+\begin{verbatim}
+class MultilayerPerceptron:
+    def __init__(self, input_size, hidden_size, learning_rate=0.01, epochs=1000):
+        self.weights_input_hidden = np.random.randn(input_size, hidden_size)
+        self.bias_hidden = np.zeros(hidden_size)
+        self.weights_hidden_output = np.random.randn(hidden_size, 1)
+        self.bias_output = np.zeros(1)
+        self.learning_rate = learning_rate
+        self.epochs = epochs
+
+    def _sigmoid(self, x):
+        return 1 / (1 + np.exp( -x))
+
+    def _sigmoid_derivative(self, x):
+        return x * (1 - x)
+
+    def forward(self, X):
+        self.hidden_input = np.dot(X, self.weights_input_hidden) + self.bias_hidden
+        self.hidden_output = self._sigmoid(self.hidden_input)
+        self.final_input = np.dot(self.hidden_output, self.weights_hidden_output) + self.bias_output
+        self.final_output = self._sigmoid(self.final_input)
+        return self.final_output
+
+    def backward(self, X, y):
+        # Calcula o erro e o gradiente na camada de saída
+        output_error = y - self.final_output
+        output_delta = output_error * self._sigmoid_derivative(self.final_output)
+        # Calcula o erro e o gradiente na camada oculta
+        hidden_error = output_delta.dot(self.weights_hidden_output.T)
+        hidden_delta = hidden_error * self._sigmoid_derivative(self.hidden_output)
+        # Ajusta os pesos e viés por meio de gradient descent
+        self.weights_hidden_output += self.hidden_output.T.dot(output_delta) * self.learning_rate
+        self.bias_output += np.sum(output_delta, axis=0) * self.learning_rate
+        self.weights_input_hidden += X.T.dot(hidden_delta) * self.learning_rate
+        self.bias_hidden += np.sum(hidden_delta, axis=0) * self.learning_rate
+
+    def fit(self, X, y):
+        for _ in range(self.epochs):
+            self.forward(X)
+            self.backward(X, y)
+
+    def predict(self, X):
+        return self.forward(X)
+\end{verbatim}
+
+Agora, realizamos o treino do Perceptron Multicamadas no problema não-linear.
+Da mesma forma que com o \textit{perceptron}, realizamos o treino no método \textit{fit} e a previsão no método \textit{predict}.
+
+Percebe-se que este novo modelo consegue criar uma borda de decisão não-linear, classificando corretamente a maior parte dos exemplos.
+
+\begin{verbatim}
+X, y = make_moons(n_samples=200, noise=0.1, random_state=42)
+y = np.expand_dims(y, axis=1)
+
+model = MultilayerPerceptron(input_size=X.shape[1], hidden_size=3, epochs=10_000)
+model.fit(X, y)
+y_pred = model.predict(X)
+
+plot_decision_boundary(model, X, y[:,0])
+plt.show()
+\end{verbatim}
+
+\includegraphics[width=0.7\linewidth]{files/b086cd57a600fc7b081ada616af4cb52.png}
+
+\subsubsection{Desbravando do Multilayer Perceptron}
+
+Vamos entender, então, como o Perceptron Multicamadas consegue resolver o problema proposto. Para isto, vamos analisar cada neurônio e entender um pouco sobre a função de ativação.
+
+\paragraph{Analisando a Camada Oculta}
+
+Para entender o que ocorre dentro deste modelo, vamos criar uma classe para facilitar o acesso à sua camada oculta.
+
+\begin{verbatim}
+class MLProbe():
+    def __init__(self, model, probe_position=0):
+        self.model = model
+        self.probe_position = probe_position
+
+    def predict(self, X):
+        self.model.forward(X)
+        return model.hidden_output[:,self.probe_position]
+\end{verbatim}
+
+Assim, vamos analisar separadamente a saída de cada um dos três \textit{perceptrons} da camada oculta.
+
+\begin{verbatim}
+fig, axs = plt.subplots(1, 3, figsize=(18,4))
+for i in range(3):
+    probed_model = MLProbe(model, i)
+    axs[i].set_title(f'Neuronio Oculto {i+1}')
+    plot_decision_boundary(probed_model, X, y[:,0], axis=axs[i])
+\end{verbatim}
+
+\includegraphics[width=0.7\linewidth]{files/3a0369317b79336df418d1053585391d.png}
+
+Conseguimos verificar que cada \textit{perceptron} da camada oculta cria uma borda de classificação linear, cada uma em uma região diferente. Ao juntarmos estas bordas no \textit{perceptron} da camada de saída, temos a saída com borda não-linear.
+
+\paragraph{Função de Ativação}
+
+Um ponto interessante que verificamos nas saídas dos perceptrons multicamadas é que a borda de classificação apresenta um gradiente entre uma classe e outra. Isto ocorre porque, ao invés de utilizarmos a função de ativação do \textit{perceptron} original, utilizamos a função sigmóide, definida abaixo.
+
+\begin{equation}
+\delta(x) = \frac{1}{1+e^{-x}}
+\end{equation}
+
+No gráfico a seguir conseguimos verificar o formato desta função, que parece um ``S''. Para valores muito baixos de $x$, o valor de saída da função é próximo a zero. Porém, a medida que $x$ se aproxima de 0, a saída começa a aumentar até chegar em 0.5. Após isto, enquanto o valor de $x$ aumenta, a saída da função aumenta até se aproximar do valor de 1.0.
+
+De certa forma, esta função é parecida com a função de ativação do \textit{perceptron}. Porém, esta função tem como característica ser contínua e derivável, o que permite o treinamento do perceptron multicamadas.
+
+\begin{verbatim}
+x = np.linspace( -10,10,100)
+y = 1/(1+np.exp( -x))
+
+plt.plot(x, y)
+plt.grid()
+plt.xlabel('x')
+plt.ylabel('sigmoid(x)')
+plt.show()
+\end{verbatim}
+
+\includegraphics[width=0.7\linewidth]{files/6eaec3bc64459111eb6ede4a1572df90.png}
+
+\paragraph{Otimização}
+
+Por último, temos a otimização da rede neural. Isto é possível devido ao algoritmo de \textit{bakpropagation}, criado em 1986, que foi um marco decisivo na área de inteligência artificial. Com as informações de gradientes, é possível otimizar os parâmetros de redes neurais com múltiplas camadas de forma a minimizar o erro do modelo.
+
+Veremos estes conceitos nos próximos capítulos.
+
+\subsection{Considerações Finais}
+
+Neste capítulo, estudamos os conceitos fundamentais de como representar redes neurais.
+Começamos pelo \textit{perceptron} e entendemos como ele é uma analogia matemática ao neurônio.
+Além disso, vimos as limitações do \textit{perceptron}, e a solução de utilizar perceptrons multicamadas para resolver problemas não-lineares.
+
+\subsubsection{Próximos Capítulos}
+
+Nos próximos capítulos falaremos sobre:
+
+\begin{itemize}
+\item Funções de Perda e Avaliação em Redes Neurais
+\item Algoritmos de Otimização de Redes Neurais
+\end{itemize}
+
+\subsection{Exercícios}
+
+\begin{enumerate}
+\item Execute a célula de treino do \textit{perceptron} algumas vezes e verifique os resultados. Depois, realize o mesmo com o treino do perceptron multicamadas. Houveram diferenças? Discuta quais são as diferenças e justifique.
+\item Modifique a chamada do Perceptron Multicamadas para utilizar apenas um \textit{perceptron} na camada oculta. Depois, utilize apenas dois \textit{perceptrons}. Foi possível resolver o problema não-linear? Discuta a resposta e justifique.
+\item Reproduza o código do Multilayer Perceptron utilizando Pytorch.
+\end{enumerate}
+
+\subsection{Referências}
+
+\begin{itemize}
+\item Rosenblatt, F. (1958). The perceptron: a probabilistic model for information storage and organization in the brain. Psychological review, 65(6), 386.
+\item Hebb, D. O. (1949). The organization of behavior: A neuropsychological theory. Psychology press.
+\item Rumelhart, D. E., Hinton, G. E., \& Williams, R. J. (1986). Learning representations by back-propagating errors. nature, 323(6088), 533-536.
+\end{itemize}

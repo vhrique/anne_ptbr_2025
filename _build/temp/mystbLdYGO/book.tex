@@ -1,0 +1,121 @@
+% Created with jtex v.1.0.20
+\documentclass[a4paper,11pt,oneside]{book}
+\usepackage[top=2cm, bottom=2cm, left=2cm, right=2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{natbib}
+\usepackage{xcolor}
+\usepackage{changepage}
+\usepackage{framed}
+\usepackage{hyperref}
+\usepackage{amssymb}
+\bibliographystyle{abbrvnat}
+
+% Make list items more compact
+\usepackage{enumitem}
+\setlist[itemize]{noitemsep, topsep=0pt}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%  imports  %%%%%%%%%%%%%%%%%%%
+\usepackage{amsmath}
+\usepackage{url}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\hypersetup{
+  colorlinks,
+  linkcolor={black},
+  citecolor={black},
+  urlcolor={black}
+}
+
+% Style quotes
+\definecolor{darkblue}{rgb}{0.0, 0.0, 0.55}
+\definecolor{quoteshade}{rgb}{0.95, 0.95, 1}
+\renewenvironment{quote}{%
+  \def\FrameCommand{%
+    \hspace{1pt}%
+    {\color{darkblue}\vrule width 2pt}%
+    {\color{quoteshade}\vrule width 4pt}%
+    \colorbox{quoteshade}%
+  }%
+  \MakeFramed {\advance\hsize-\width \FrameRestore}%
+  \noindent\hspace{-8pt}% disable indenting first paragraph
+  \begin{adjustwidth}{0pt}{0pt}% adjust as needed
+  \vspace{2pt}\vspace{2pt}%
+}
+{%
+  \vspace{2pt}\end{adjustwidth}\endMakeFramed%
+}
+
+\title{\Huge \textbf{Engenharia de Redes Neurais Artificiais}}
+\author{\textsc{Victor Henrique Alves Ribeiro}}
+
+\begin{document}
+\sloppy
+
+\frontmatter
+\maketitle
+
+\tableofcontents
+% \listoffigures
+% \listoftables
+
+\mainmatter
+
+% \include{preface.tex}
+% \include{acknowledgements.tex}
+
+\section{Introdução}
+
+\include{book-b-introducao}
+
+\section{Fundamentos}
+
+\include{book-a-fundamentos-aprendizagem}
+
+\include{book-b-representacao-redes-neurais-artificiais}
+
+\include{book-b-otimizacao-redes-neurais}
+
+\include{book-a-funcoes-perda-redes-neurais}
+
+\section{Arquiteturas Especializadas}
+
+\include{book-redes-neurais-convolucionais}
+
+\include{book-a-redes-neurais-recorrentes}
+
+\include{book-b-transformers}
+
+\section{Tópicos Avançados}
+
+\include{book-a-aprendizagem-de-metricas}
+
+\include{book-b-aprendizagem-auto-supervisionado}
+
+\include{book-c-aprendizagem-nao-supervisionada}
+
+\include{book-paradigmas-compostos}
+
+\include{book-aspectos-praticos}
+
+\include{book-a-novas-fronteiras}
+
+\include{book-b-topicos-especiais}
+
+\section{Anexos}
+
+\include{book-a01-fundamentos-de-pytorch}
+
+\include{book-a03-visao-computacional}
+
+
+
+
+\bibliography{main.bib}
+
+\end{document}

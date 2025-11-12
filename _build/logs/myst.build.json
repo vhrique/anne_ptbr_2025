@@ -1,0 +1,143 @@
+{
+  "input": {
+    "files": [],
+    "opts": {
+      "execute": false,
+      "pdf": true,
+      "tex": false,
+      "typst": false,
+      "docx": false,
+      "md": false,
+      "xml": false,
+      "meca": false,
+      "cff": false,
+      "site": false,
+      "html": false,
+      "all": false,
+      "doiBib": false,
+      "watch": false,
+      "force": false,
+      "checkLinks": false,
+      "strict": false,
+      "ci": false,
+      "maxSizeWebp": 1572864,
+      "keepHost": false
+    }
+  },
+  "exports": [
+    {
+      "format": "pdf",
+      "template": "plain_latex_book",
+      "output": "/home/vhrique/workspace/anne_ptbr/exports/book.pdf",
+      "articles": [
+        {
+          "level": 1,
+          "title": "Introdução"
+        },
+        {
+          "file": "/home/vhrique/workspace/anne_ptbr/00b_Introducao.md",
+          "level": 2,
+          "slug": "b-introducao"
+        },
+        {
+          "level": 1,
+          "title": "Fundamentos"
+        },
+        {
+          "file": "/home/vhrique/workspace/anne_ptbr/01a_Fundamentos_Aprendizagem.md",
+          "level": 2,
+          "slug": "a-fundamentos-aprendizagem"
+        },
+        {
+          "file": "/home/vhrique/workspace/anne_ptbr/01b_Representacao_Redes_Neurais_Artificiais.ipynb",
+          "level": 2,
+          "slug": "b-representacao-redes-neurais-artificiais"
+        },
+        {
+          "file": "/home/vhrique/workspace/anne_ptbr/02b_Otimizacao_Redes_Neurais.ipynb",
+          "level": 2,
+          "slug": "b-otimizacao-redes-neurais"
+        },
+        {
+          "file": "/home/vhrique/workspace/anne_ptbr/02a_Funcoes_Perda_Redes_Neurais.ipynb",
+          "level": 2,
+          "slug": "a-funcoes-perda-redes-neurais"
+        },
+        {
+          "level": 1,
+          "title": "Arquiteturas Especializadas"
+        },
+        {
+          "file": "/home/vhrique/workspace/anne_ptbr/03_Redes_Neurais_Convolucionais.ipynb",
+          "level": 2,
+          "slug": "redes-neurais-convolucionais"
+        },
+        {
+          "file": "/home/vhrique/workspace/anne_ptbr/04a_Redes_Neurais_Recorrentes.ipynb",
+          "level": 2,
+          "slug": "a-redes-neurais-recorrentes"
+        },
+        {
+          "file": "/home/vhrique/workspace/anne_ptbr/04b_Transformers.ipynb",
+          "level": 2,
+          "slug": "b-transformers"
+        },
+        {
+          "level": 1,
+          "title": "Tópicos Avançados"
+        },
+        {
+          "file": "/home/vhrique/workspace/anne_ptbr/05a_Aprendizagem_de_Metricas.ipynb",
+          "level": 2,
+          "slug": "a-aprendizagem-de-metricas"
+        },
+        {
+          "file": "/home/vhrique/workspace/anne_ptbr/05b_Aprendizagem_Auto_Supervisionado.ipynb",
+          "level": 2,
+          "slug": "b-aprendizagem-auto-supervisionado"
+        },
+        {
+          "file": "/home/vhrique/workspace/anne_ptbr/05c_Aprendizagem_Nao_Supervisionada.ipynb",
+          "level": 2,
+          "slug": "c-aprendizagem-nao-supervisionada"
+        },
+        {
+          "file": "/home/vhrique/workspace/anne_ptbr/06_Paradigmas_Compostos.ipynb",
+          "level": 2,
+          "slug": "paradigmas-compostos"
+        },
+        {
+          "file": "/home/vhrique/workspace/anne_ptbr/07_Aspectos_Praticos.ipynb",
+          "level": 2,
+          "slug": "aspectos-praticos"
+        },
+        {
+          "file": "/home/vhrique/workspace/anne_ptbr/08a_Novas_Fronteiras.ipynb",
+          "level": 2,
+          "slug": "a-novas-fronteiras"
+        },
+        {
+          "file": "/home/vhrique/workspace/anne_ptbr/08b_Topicos_Especiais.ipynb",
+          "level": 2,
+          "slug": "b-topicos-especiais"
+        },
+        {
+          "level": 1,
+          "title": "Anexos"
+        },
+        {
+          "file": "/home/vhrique/workspace/anne_ptbr/A01_Fundamentos_de_Pytorch.ipynb",
+          "level": 2,
+          "slug": "a01-fundamentos-de-pytorch"
+        },
+        {
+          "file": "/home/vhrique/workspace/anne_ptbr/A03_Visao_Computacional.ipynb",
+          "level": 2,
+          "slug": "a03-visao-computacional"
+        }
+      ],
+      "$file": "/home/vhrique/workspace/anne_ptbr/myst.yml",
+      "$project": "/home/vhrique/workspace/anne_ptbr"
+    }
+  ]
+}
